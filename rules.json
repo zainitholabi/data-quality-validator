@@ -1,0 +1,69 @@
+{
+  "columns": {
+    "channel": {
+      "allowed_values": [
+        "QRIS",
+        "E-Wallet",
+        "Debit Card",
+        "Cash"
+      ],
+      "non_empty": true,
+      "required": true
+    },
+    "fee_amount": {
+      "min": 0,
+      "non_empty": true,
+      "required": true,
+      "type": "number"
+    },
+    "gross_amount": {
+      "max": 100000000,
+      "min": 0,
+      "non_empty": true,
+      "required": true,
+      "type": "number"
+    },
+    "merchant": {
+      "non_empty": true,
+      "required": true
+    },
+    "net_amount": {
+      "min": 0,
+      "non_empty": true,
+      "required": true,
+      "type": "number"
+    },
+    "quantity": {
+      "max": 1000,
+      "min": 1,
+      "non_empty": true,
+      "required": true,
+      "type": "integer"
+    },
+    "transaction_date": {
+      "format": "%Y-%m-%d",
+      "non_empty": true,
+      "required": true,
+      "type": "date"
+    },
+    "transaction_id": {
+      "non_empty": true,
+      "required": true,
+      "unique": true
+    }
+  },
+  "cross_field": [
+    {
+      "left": "net_amount",
+      "name": "net_lte_gross",
+      "operator": "<=",
+      "right": "gross_amount"
+    },
+    {
+      "left": "fee_amount",
+      "name": "fee_lte_gross",
+      "operator": "<=",
+      "right": "gross_amount"
+    }
+  ]
+}
